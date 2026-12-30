@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十二颗葡萄 · New Year 2027</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="layout">
+<section class="paper" aria-label="水彩葡萄与时钟">
+<svg id="scene" viewBox="0 0 941 1672" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="墙上时钟与桌上的十二颗葡萄">
+<defs>
+<clipPath id="wall"><rect width="941" height="891"/></clipPath>
+<linearGradient id="wood" x2=".1" y2="1"><stop stop-color="#dfbd78"/><stop offset="1" stop-color="#edcf92"/></linearGradient>
+<radialGradient id="porcelain"><stop stop-color="#f4eddc"/><stop offset=".72" stop-color="#e8dfca"/><stop offset=".88" stop-color="#f8f1df"/><stop offset="1" stop-color="#c9c7b3"/></radialGradient>
+<radialGradient id="berry" cx=".3" cy=".25" r=".8"><stop stop-color="#d1e880"/><stop offset=".4" stop-color="#a9cb50"/><stop offset=".82" stop-color="#86ac36"/><stop offset="1" stop-color="#708e34"/></radialGradient>
+<radialGradient id="dial"><stop stop-color="#eee6d6"/><stop offset=".85" stop-color="#e8dfce"/><stop offset="1" stop-color="#d6cbb5"/></radialGradient>
+<filter id="pigment" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09 .16" numOctaves="3" seed="8" result="noise"/><feColorMatrix in="noise" type="matrix" values="0 0 0 0 .42  0 0 0 0 .51  0 0 0 0 .24  .25 0 0 0 0" result="tint"/><feComposite in="tint" in2="SourceGraphic" operator="in" result="masked"/><feBlend in="SourceGraphic" in2="masked" mode="multiply"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+<filter id="wash"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<image href="scene.png" width="941" height="1672" clip-path="url(#wall)" preserveAspectRatio="none"/>
+<g id="clock">
+<circle cx="718" cy="307" r="157" fill="url(#dial)"/>
+<g id="ticks"></g>
+<g id="numbers" fill="#655f53" font-family="SiynSong,serif" font-size="34" text-anchor="middle" dominant-baseline="central"></g>
+<g transform="translate(718 307)" stroke-linecap="round">
+<path id="hour" d="M0 12 L-5 -68 L0 -91 L5 -68 Z" fill="#605b51"/>
+<path id="minute" d="M0 15 L-3 -105 L0 -132 L3 -105 Z" fill="#605b51"/>
+<path id="second" d="M0 23 L0 -133" stroke="#9c7651" stroke-width="2"/>
+<circle r="9" fill="#777064"/><circle r="3" fill="#c3b596"/>
+</g>
+</g>
+<path d="M0 890 Q220 883 470 890 T941 888 V1672 H0Z" fill="url(#wood)"/>
+<g opacity=".16" fill="none" stroke="#b58a4e" stroke-width="3">
+<path d="M0 922 Q260 900 560 923 T941 915 M0 1000 Q270 975 500 999 T941 994 M0 1510 Q260 1490 510 1510 T941 1500 M0 1630 Q260 1610 560 1630 T941 1620"/>
+</g>
+<g filter="url(#wash)">
+<ellipse cx="478" cy="1293" rx="439" ry="299" fill="#80653f" opacity=".22"/>
+<ellipse cx="470" cy="1268" rx="450" ry="305" fill="url(#porcelain)" stroke="#acae9c" stroke-width="4"/>
+<ellipse cx="470" cy="1268" rx="424" ry="280" fill="none" stroke="#aab3aa" stroke-width="5" opacity=".7"/>
+<ellipse cx="470" cy="1268" rx="349" ry="221" fill="none" stroke="#c8c9b6" stroke-width="3"/>
+<g id="flowers" fill="#9aaea9" opacity=".7"></g>
+<path id="stem" d="M757 1035 Q652 1090 533 1190 M640 1117 Q600 1160 580 1260 M543 1180 Q450 1190 380 1280 M540 1180 Q500 1120 440 1100" fill="none" stroke="#897644" stroke-width="12" stroke-linecap="round"/>
+<g id="grapes" filter="url(#pigment)"></g>
+</g>
+<g id="hand" visibility="hidden"><text font-size="150" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">🫳🏻</text></g>
+<rect width="941" height="1672" filter="url(#grain)" opacity=".12" style="mix-blend-mode:multiply;pointer-events:none"/>
+</svg>
+</section>
+<section class="editorial">
+<div class="language"><button id="lang" type="button" aria-label="选择语言 / Elegir idioma" aria-expanded="false">中文 ▾</button><div id="languages" hidden><button data-lang="zh">中文</button><button data-lang="es">Español</button></div></div>
+<div class="eyebrow"><span class="dot"></span> NEW YEAR RITUAL · 2027</div>
+<div class="rule"></div>
+
+<h1>2027 is coming</h1>
+<p class="intro">跟着新年的钟声，吃下12分的好运⭐。</p>
+<div class="timebox">
+<div class="label">北京时间 <span>BEIJING TIME</span></div>
+<time id="time">00:00:00</time>
+<div id="date"></div>
+</div>
+<div class="status" aria-live="polite"><span class="statusdot"></span><span id="status">实时同步 · 等待新年</span></div>
+<button id="start">点击模拟吃葡萄 <span>↗</span></button>
+<button id="stop" hidden>退出模拟</button>
+<div class="controls"><button id="sound" aria-pressed="true">声音开启</button><span>·</span><span>12 颗葡萄 / 12 个月</span></div>
+<div class="rule bottom"></div>
+<p class="note">12.31 · 23:59:40 进入模拟<br>01.01 · 00:00:00 敲响四声</p>
+</section>
+</main>
+<div id="ending" hidden><p>Wishing you all the best in 2027</p></div>
+<script src="app.js"></script>
+</body></html>
